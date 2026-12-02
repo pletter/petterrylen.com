@@ -179,16 +179,26 @@
 			font-weight: 600;
 		}
 
+		#noconcerts {
+			font-size: 25px;
+			margin: 0;
+		}
+
+		/* hide the "none upcoming" note as soon as a concert is listed */
+		#concerts:has(> div > *) #noconcerts {
+			display: none;
+		}
+
 		#contact {
 			font-size: 30px;
 			max-width: 670px;
 			display: flex;
-			justify-content: center;
-			flex-wrap: wrap;
+			flex-direction: column;
+			align-items: center;
 		}
 		
 		#contact p {
-			margin: 0px;
+			margin: 0 0 0.3em;
 			line-height: 1.4em;
 		}
 		
