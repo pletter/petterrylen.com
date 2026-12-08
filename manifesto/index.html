@@ -131,6 +131,71 @@
 			cursor: default;
 		}
 
+		/* "läs vidare": the rest is fully hidden until the button is pressed */
+		#more.collapsed {
+			max-height: 0;
+			overflow: hidden;
+		}
+
+		#more {
+			/* flow-root keeps the inner margins the same during and after the animation,
+			   otherwise the text jumps when the animation ends */
+			display: flow-root;
+			transition: max-height 0.8s ease-out;
+		}
+
+		/* stop the browser from scrolling the page by itself while the text opens */
+		#more,
+		#readmore {
+			overflow-anchor: none;
+		}
+
+		/* centred link with a down arrow, right after "Utanför dörren." */
+		#readmore {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			margin: 0 auto;
+			padding: 0.5em 1em;
+			background: none;
+			border: 0;
+			color: #a85d1f;
+			font-size: inherit;
+			font-weight: inherit;
+			line-height: 1;
+			cursor: pointer;
+			overflow: hidden;
+			max-height: 4em;
+			transition: opacity 0.3s ease, max-height 0.5s ease-out, padding 0.5s ease-out;
+		}
+
+		/* while opening: the button fades out and folds away instead of vanishing at once */
+		#readmore.gone {
+			opacity: 0;
+			max-height: 0;
+			padding-top: 0;
+			padding-bottom: 0;
+			pointer-events: none;
+		}
+
+		#readmore span {
+			font-size: 1.4em;
+			transition: transform 0.2s ease;
+		}
+
+		#readmore:hover {
+			color: #3d260f;
+		}
+
+		#readmore:hover span {
+			transform: translateY(4px);
+		}
+
+		#readmore[hidden] {
+			display: none;
+		}
+
 		#formmessage {
 			margin-top: 1em;
 			font-weight: 400;
@@ -205,7 +270,11 @@
 		<p>Tills grannarna klagar på volymen.</p>
 		<p>Nu efter 5 år är det tid att slå mig fri, slå mig ut.</p>
 		<p>Utanför dörren.</p>
+		<button id="readmore" type="button" aria-controls="more" aria-expanded="false" hidden>läs vidare
+			<span aria-hidden="true">⌄</span></button>
 
+		<!-- the rest of the manifesto (line included): hidden until "läs vidare" is pressed -->
+		<div id="more">
 		<hr>
 
 		<p>Jag ska gå på äventyr.</p>
@@ -246,6 +315,7 @@
 		<p>Dela mer.</p>
 		<p>Vi behöver skrika ut vad vi känner.</p>
 		<p>Tills alla elcyklisterna på broarna stannar upp och blir lite förvirrade.</p>
+		</div>
 
 
 
@@ -298,8 +368,30 @@
 			}).catch(err => console.error(`${eventName} not sent:`, err));
 		}
 
-		// ViewContent after 20 seconds on the page
-		setTimeout(() => trackEvent('ViewContent', { content_name: 'Manifest' }), 20000);
+		// "läs vidare": collapse here (not in the HTML) so the text still shows if JS is off
+		const more = document.getElementById('more');
+		const readMore = document.getElementById('readmore');
+		more.classList.add('collapsed');
+		more.inert = true; // no tabbing into the hidden form while collapsed
+		readMore.hidden = false;
+
+		readMore.addEventListener('click', () => {
+			// keep clipping while it slides open, then let it be its natural height
+			more.style.overflow = 'hidden';
+			more.style.maxHeight = more.scrollHeight + 'px';
+			more.classList.remove('collapsed');
+			more.inert = false;
+			readMore.classList.add('gone');
+			readMore.setAttribute('aria-expanded', 'true');
+			// ViewContent when "läs vidare" is pressed
+			trackEvent('ViewContent', { content_name: 'Manifest' });
+			setTimeout(() => {
+				more.style.maxHeight = 'none';
+				more.style.overflow = '';
+				readMore.hidden = true;
+			}, 900);
+		});
+
 
 		const form = document.getElementById('signup');
 		const message = document.getElementById('formmessage');
