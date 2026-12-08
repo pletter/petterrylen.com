@@ -273,7 +273,9 @@
 		function trackEvent(eventName, customData = {}) {
 			const eventId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
 
-			if (window.fbq) fbq('track', eventName, customData, { eventID: eventId });
+			// browser – Meta's own event names use 'track', any of our own 'trackCustom'
+			const standard = ['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'Purchase', 'CompleteRegistration'];
+			if (window.fbq) fbq(standard.includes(eventName) ? 'track' : 'trackCustom', eventName, customData, { eventID: eventId });
 
 			// server – keepalive lets the request finish even if the page is left
 			return fetch('https://pianopetter.com/musictracking.php', {
@@ -306,8 +308,9 @@
 			e.preventDefault();
 			const button = form.querySelector('button');
 			button.disabled = true;
-			// Lead when the sign-up button is pressed (only fires once name + email are filled in)
-			trackEvent('Lead', { content_name: 'Manifest' });
+			// CompleteRegistration (standard event, not Lead) when the sign-up button is pressed,
+			// so a Sales campaign can optimise for it. Only fires once name + email are filled in.
+			trackEvent('CompleteRegistration', { content_name: 'Manifest' });
 			try {
 				const res = await fetch(form.action, {
 					method: 'POST',
