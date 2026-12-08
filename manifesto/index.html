@@ -20,6 +20,25 @@
 		gtag('js', new Date());
 		gtag('config', 'UA-179534280-1');
 	</script>
+	<!-- Meta Pixel Code -->
+	<script>
+		!function (f, b, e, v, n, t, s) {
+			if (f.fbq) return; n = f.fbq = function () {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+			n.queue = []; t = b.createElement(e); t.async = !0;
+			t.src = v; s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '382582970797556');
+		fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+			src="https://www.facebook.com/tr?id=382582970797556&ev=PageView&noscript=1" /></noscript>
+	<!-- End Meta Pixel Code -->
 	<style>
 		body {
 			margin: 0;
@@ -234,6 +253,52 @@
 	</main>
 
 	<script>
+		// Meta events: sent both from the browser (pixel) and from the server
+		// (pianopetter.com/musictracking.php), with a shared event_id so Meta
+		// counts each event once. Same setup as konsert/larrys.html.
+		function getCookie(name) {
+			return document.cookie.split('; ').find(row => row.startsWith(name + '='))?.split('=')[1] || '';
+		}
+
+		function getFbc() {
+			const fbc = getCookie('_fbc');
+			if (fbc) return fbc;
+			const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+			return fbclid ? `fb.1.${Date.now()}.${fbclid}` : '';
+		}
+
+		// for testing in Meta Events Manager: open the page with ?test_event_code=TEST12345
+		const testEventCode = new URLSearchParams(window.location.search).get('test_event_code') || '';
+
+		function trackEvent(eventName, customData = {}) {
+			const eventId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+
+			if (window.fbq) fbq('track', eventName, customData, { eventID: eventId });
+
+			// server – keepalive lets the request finish even if the page is left
+			return fetch('https://pianopetter.com/musictracking.php', {
+				method: 'POST',
+				keepalive: true,
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					event_name: eventName,
+					event_id: eventId,
+					event_time: Math.floor(Date.now() / 1000),
+					custom_data: customData,
+					...(testEventCode ? { test_event_code: testEventCode } : {}),
+					user_data: {
+						client_user_agent: navigator.userAgent,
+						fbp: getCookie('_fbp'),
+						fbc: getFbc(),
+						page_url: window.location.href
+					}
+				})
+			}).catch(err => console.error(`${eventName} not sent:`, err));
+		}
+
+		// ViewContent after 20 seconds on the page
+		setTimeout(() => trackEvent('ViewContent', { content_name: 'Manifest' }), 20000);
+
 		const form = document.getElementById('signup');
 		const message = document.getElementById('formmessage');
 
@@ -241,6 +306,8 @@
 			e.preventDefault();
 			const button = form.querySelector('button');
 			button.disabled = true;
+			// Lead when the sign-up button is pressed (only fires once name + email are filled in)
+			trackEvent('Lead', { content_name: 'Manifest' });
 			try {
 				const res = await fetch(form.action, {
 					method: 'POST',
@@ -249,7 +316,7 @@
 				});
 				if (!res.ok) throw new Error(res.status);
 				form.hidden = true;
-				message.textContent = 'Tack! Kolla din mail och bekräfta, så hörs vi snart.';
+				message.textContent = 'Tack!! Kolla din mail för att bekräfta.';
 				message.hidden = false;
 			} catch (err) {
 				// If the background request fails, send the form the normal way to Kit.
