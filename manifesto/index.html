@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 
 <head>
-	<title>Manifesto – Petter Rylén</title>
+	<title>Manifest – Petter Rylén</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="It's about walking into the unknown.">
-	<meta property="og:title" content="Petter Rylén Manifesto">
-	<meta property="og:description" content="It's about walking into the unknown.">
+	<meta name="description" content="Dom bästa stunderna i livet är när jag tappar kontrollen.">
+	<meta property="og:title" content="Petter Rylén – Manifest">
+	<meta property="og:description" content="Dom bästa stunderna i livet är när jag tappar kontrollen.">
 	<meta property="og:image" content="/images/petterbig.jpg">
 	<link rel="icon" href="/favicon.png">
 	<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,700;1,300&display=swap"
@@ -61,20 +61,60 @@
 			margin: 0 0 1em;
 		}
 
-		em {
-			font-style: italic;
-		}
-
-		strong {
-			font-weight: 700;
-		}
-
 		hr {
 			border: 0;
 			width: 3em;
 			height: 2px;
 			background: #cc8033;
 			margin: 2.5em 0;
+		}
+
+		form {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			margin-top: 2em;
+		}
+
+		input,
+		button {
+			font: inherit;
+			font-size: 20px;
+			/* Josefin Sans sits high in its line box: extra top padding centres it visually */
+			padding: 15.5px 16px 12.5px;
+			border: 2px solid #222;
+			border-radius: 0;
+			background: #fff;
+			color: #222;
+		}
+
+		input:focus {
+			outline: none;
+			border-color: #cc8033;
+		}
+
+		button {
+			font-weight: 700;
+			/* darker orange: white text on it reaches 4.9:1 contrast (was 3.2:1) */
+			background: #a85d1f;
+			border-color: #a85d1f;
+			color: #fff;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #3d260f;
+			border-color: #3d260f;
+		}
+
+		button:disabled {
+			opacity: 0.6;
+			cursor: default;
+		}
+
+		#formmessage {
+			margin-top: 1em;
+			font-weight: 400;
 		}
 
 		@media (max-width: 600px) {
@@ -98,41 +138,125 @@
 		<a href="/">petter&nbsp;rylén</a>
 	</nav>
 	<main>
-		<h1>manifesto</h1>
+		<h1>manifest</h1>
 
-		<p>It's about walking into the <em>unknown</em>.</p>
-		<p><em>Not knowing</em> what I'm doing.</p>
-		<p>Because the world feels too rigid. </p>
-
-		<p>I want to find <em>magic</em>.</p>
-		<p>Sensing that magic is in the unexplained. In the uncontrolled.</p>
-
-		<hr>
-
-		<p>Dreaming of changing the world. Wanting to be useful. To get recognition.</p>
-
-		<hr>
-
-		<p>Reaching for connection.</p>
-		<p>Not daring to step outside the door. But doing it anyway.</p>
-		<p>Longing to look people in the eyes. But always having something more important that I can look at instead.
-		</p>
-		<p>Feeling it sucks that we have walls and ceilings in our apartments, instead of being one big family.</p>
-		<p>Yet still shutting myself into the silence in a corner.</p>
+		<p>Dom bästa stunderna i livet är när jag tappar kontrollen.</p>
+		<p>När jag tittar upp i natthimlen och inser hur stort det är. Att det svävar en gigantisk gul måne där uppe.
+			Som
+			det går att åka till.</p>
+		<p>Fingrar som flyger runt av sig själva, Björn på basen plötsligt byter tonart och hela rummet lyfter och
+			virvlar.</p>
+		<p>Mina två barn som föds ut ur sin mammas kropp. Och ligger där nakna och hjälplösa.</p>
+		<p>Det är i mitt oförstånd som jag känner som mest.</p>
+		<p>Jag har aldrig tagit droger eller druckit alkohol.</p>
+		<p>Tyvärr.</p>
+		<p>Är det därför jag måste spela musik?</p>
 
 		<hr>
 
-		<p>Longing to scream out everything I feel, to get to be seen.</p>
-		<p>Talking to someone who's interested in me.</p>
-		<p>To get to share my innermost me.</p>
+		<p>Jag brukade drömma om att förändra världen.</p>
+		<p>Göra skillnad. Bli erkänd, respekterad.</p>
+		<p>Jag skulle göra fred mellan Israel och Palestina.</p>
+		<p>Ta bort våra gränskontroller.</p>
+		<p>Slå in alla lägenhetsväggar.</p>
+		<p>Prata med främlingar på tunnelbanan.</p>
+		<p>Teleportera hela Sveriges befolkning till Nigeria för en vecka.</p>
+		<p>24/7 liveband på alla Pressbyråer.</p>
+		<p>Förbjuda bilar utan starka färger.</p>
+		<p>Men jag vände mig inåt istället. Till min musik.</p>
 
 		<hr>
 
-		<p>Getting to do whatever the hell I want.</p>
-		<p>Feel free. And be accepted.</p>
+		<p>Jag vågar oftast inte komma ut ur dörren.</p>
+		<p>När min flickvän sa hon vill flytta till Stockholm sa jag nej.</p>
+		<p>Det är det sista stället på jorden.</p>
+		<p>Där vill ingen komma ut ur dörren.</p>
+		<p>Ingen vill gå på konsert.</p>
+		<p>Alla klagar på ljuden.</p>
+		<p>Ingen har tid att se varandra i ögonen.</p>
+		<p>Men vi flyttade till Stockholm.</p>
 
 		<hr>
+
+		<p>Jag kommer sällan utanför dörren.</p>
+		<p>Förutom för att lämna på förskolan och cykla till studion.</p>
+		<p>Ibland får jag fyrkantiga ögon.</p>
+		<p>Längtar efter att se främlingar i deras, och mjukna.</p>
+		<p>Jag vill skrika vinter-, vår-, sommar- och höstskrik, lungorna tömda.</p>
+		<p>Tills grannarna klagar på volymen.</p>
+		<p>Nu efter 5 år är det tid att slå mig fri, slå mig ut.</p>
+		<p>Utanför dörren.</p>
+
+		<hr>
+
+		<p>Jag ska gå på äventyr.</p>
+		<p>Förändra världen.</p>
+		<p>Börja med mig själv.</p>
+		<p>Så jag skriver ett manifest.</p>
+		<p>En signal. En morseblinkande nödsignal, som från en fyr.</p>
+		<p>Till dig. Du som vill följa med på min resa, mitt försök.</p>
+		<p>Vart ska vi?</p>
+		<p>Vi ska till det vi inte har någon aning om och ingen kan gissa.</p>
+		<p>Jag vet i alla fall inte.</p>
+		<p>Vi följer inget spår.</p>
+		<p>Vi gör vad vi får lust till.</p>
+		<p>En stor kupol av kärlek ska vi bygga, mitt i Stockholm.</p>
+		<p>Vi ska riva upp våra inre. Lämna inga hörn städade. Vi ska bygga broar mellan hjärtan.</p>
+		<p>Jag behöver dig, du som känner som jag.</p>
+		<p>Utan dig är jag en ensam galning.</p>
+		<p>Med dig är vi en kamp för demokrati, frihet och mänsklig samvaro.</p>
+		<p>Jag är jag, och min musik.</p>
+		<p>Du kan ta ett steg fram du också, eller bara lyssna med.</p>
+		<p>Jag är på väg ut ur dörren. Var är du på väg?</p>
+		<p>Skriv upp dig på min förändra-världen-med-musiken-maillista, så gör vi en plan.</p>
+
+		<!-- Kit (ConvertKit) form 6588718, same list as piano-petter.kit.com/230c7773c9 -->
+		<form id="signup" action="https://app.kit.com/forms/6588718/subscriptions" method="post">
+			<input type="text" name="fields[first_name]" placeholder="Namn" aria-label="Namn" autocomplete="given-name"
+				required>
+			<input type="email" name="email_address" placeholder="Email" aria-label="Email" autocomplete="email"
+				required>
+			<button type="submit">Ja tack, jag ska med.</button>
+		</form>
+		<p id="formmessage" hidden></p>
+		<br><br>
+		<p>För att vi invånare behöver börja mötas.</p>
+		<p>Organisera oss.</p>
+		<p>Vi behöver starkare band.</p>
+		<p>Vi måste förstå varandra mer. Lära oss av varandra.</p>
+		<p>Dela mer.</p>
+		<p>Vi behöver skrika ut vad vi känner.</p>
+		<p>Tills alla elcyklisterna på broarna stannar upp och blir lite förvirrade.</p>
+
+
+
+
 	</main>
+
+	<script>
+		const form = document.getElementById('signup');
+		const message = document.getElementById('formmessage');
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const button = form.querySelector('button');
+			button.disabled = true;
+			try {
+				const res = await fetch(form.action, {
+					method: 'POST',
+					body: new FormData(form),
+					headers: { Accept: 'application/json' }
+				});
+				if (!res.ok) throw new Error(res.status);
+				form.hidden = true;
+				message.textContent = 'Tack! Kolla din mail och bekräfta, så hörs vi snart.';
+				message.hidden = false;
+			} catch (err) {
+				// If the background request fails, send the form the normal way to Kit.
+				form.submit();
+			}
+		});
+	</script>
 </body>
 
 </html>
