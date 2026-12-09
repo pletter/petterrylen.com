@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Manifesto – Petter Rylén</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="The best moments in life are when I lose control.">
+	<meta property="og:title" content="Petter Rylén – Manifesto">
+	<meta property="og:description" content="The best moments in life are when I lose control.">
+	<meta property="og:image" content="/images/petterbig.jpg">
+	<link rel="icon" href="/favicon.png">
+	<link rel="alternate" hreflang="sv" href="/manifesto/">
+	<link rel="alternate" hreflang="en" href="/manifesto/en/">
+	<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,700;1,300&display=swap"
+		rel="stylesheet">
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-179534280-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+		gtag('config', 'UA-179534280-1');
+	</script>
+	<!-- Meta Pixel Code -->
+	<script>
+		!function (f, b, e, v, n, t, s) {
+			if (f.fbq) return; n = f.fbq = function () {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+			n.queue = []; t = b.createElement(e); t.async = !0;
+			t.src = v; s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '382582970797556');
+		fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+			src="https://www.facebook.com/tr?id=382582970797556&ev=PageView&noscript=1" /></noscript>
+	<!-- End Meta Pixel Code -->
+	<style>
+		body {
+			margin: 0;
+			font-family: "Josefin Sans", sans-serif;
+			font-weight: 300;
+			font-size: 24px;
+			line-height: 1.5;
+			color: #222;
+			background: #fff;
+		}
+
+		a {
+			color: black;
+			text-decoration: none;
+		}
+
+		a:hover {
+			color: hsl(30, 60%, 50%);
+		}
+
+		nav {
+			padding: 20px 50px;
+		}
+
+		main {
+			max-width: 640px;
+			margin: 0 auto;
+			padding: 12vh 30px 20vh;
+		}
+
+		h1 {
+			font-size: 60px;
+			font-weight: 700;
+			line-height: 1.1;
+			margin: 0 0 1.5em;
+		}
+
+		p {
+			margin: 0 0 1em;
+		}
+
+		hr {
+			border: 0;
+			width: 3em;
+			height: 2px;
+			background: #cc8033;
+			margin: 2.5em 0;
+		}
+
+		form {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			margin-top: 2em;
+		}
+
+		input,
+		button {
+			font: inherit;
+			font-size: 20px;
+			/* Josefin Sans sits high in its line box: extra top padding centres it visually */
+			padding: 15.5px 16px 12.5px;
+			border: 2px solid #222;
+			border-radius: 0;
+			background: #fff;
+			color: #222;
+		}
+
+		input:focus {
+			outline: none;
+			border-color: #cc8033;
+		}
+
+		button {
+			font-weight: 700;
+			/* darker orange: white text on it reaches 4.9:1 contrast (was 3.2:1) */
+			background: #a85d1f;
+			border-color: #a85d1f;
+			color: #fff;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #3d260f;
+			border-color: #3d260f;
+		}
+
+		button:disabled {
+			opacity: 0.6;
+			cursor: default;
+		}
+
+		/* "read more": the rest is fully hidden until the button is pressed */
+		#more.collapsed {
+			max-height: 0;
+			overflow: hidden;
+		}
+
+		#more {
+			/* flow-root keeps the inner margins the same during and after the animation,
+			   otherwise the text jumps when the animation ends */
+			display: flow-root;
+			transition: max-height 0.8s ease-out;
+		}
+
+		/* stop the browser from scrolling the page by itself while the text opens */
+		#more,
+		#readmore {
+			overflow-anchor: none;
+		}
+
+		/* centred link with a down arrow, right after "Outside the door." */
+		#readmore {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			margin: 0 auto;
+			padding: 0.5em 1em;
+			background: none;
+			border: 0;
+			color: #a85d1f;
+			font-size: inherit;
+			font-weight: inherit;
+			line-height: 1;
+			cursor: pointer;
+			overflow: hidden;
+			max-height: 4em;
+			transition: opacity 0.3s ease, max-height 0.5s ease-out, padding 0.5s ease-out;
+		}
+
+		/* while opening: the button fades out and folds away instead of vanishing at once */
+		#readmore.gone {
+			opacity: 0;
+			max-height: 0;
+			padding-top: 0;
+			padding-bottom: 0;
+			pointer-events: none;
+		}
+
+		#readmore span {
+			font-size: 1.4em;
+			transition: transform 0.2s ease;
+		}
+
+		#readmore:hover {
+			color: #3d260f;
+		}
+
+		#readmore:hover span {
+			transform: translateY(4px);
+		}
+
+		#readmore[hidden] {
+			display: none;
+		}
+
+		#formmessage {
+			margin-top: 1em;
+			font-weight: 400;
+		}
+
+		@media (max-width: 600px) {
+			nav {
+				padding: 20px 30px;
+			}
+
+			body {
+				font-size: 20px;
+			}
+
+			h1 {
+				font-size: 42px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<nav>
+		<a href="/">petter&nbsp;rylén</a>
+	</nav>
+	<main>
+		<h1>manifesto</h1>
+
+		<p>The best moments in life are when I lose control.</p>
+		<p>When I look up at the night sky and realize how big it is. That a gigantic yellow moon is floating up there.
+			One you can actually travel to.</p>
+		<p>Fingers flying around on their own, Björn on bass suddenly changes key and the whole room lifts and
+			swirls.</p>
+		<p>My two children being born out of their mother's body. And lying there naked and helpless.</p>
+		<p>It's when I don't understand that I feel the most.</p>
+		<p>I've never taken drugs or drunk alcohol.</p>
+		<p>Unfortunately.</p>
+		<p>Is that why I have to play music?</p>
+
+		<hr>
+
+		<p>I used to dream of changing the world.</p>
+		<p>Making a difference. Being recognized, respected.</p>
+		<p>I would make peace between Israel and Palestine.</p>
+		<p>Abolish our border controls.</p>
+		<p>Knock down all the apartment walls.</p>
+		<p>Talk to strangers on the subway.</p>
+		<p>Teleport the entire population of Sweden to Nigeria for a week.</p>
+		<p>24/7 live bands at every newsstand.</p>
+		<p>Ban cars without bold colors.</p>
+		<p>But I turned inward instead. To my music.</p>
+
+		<hr>
+
+		<p>Most of the time I don't dare to step out the door.</p>
+		<p>When my girlfriend said she wanted to move to Stockholm I said no.</p>
+		<p>It's the last place on earth.</p>
+		<p>Where nobody wants to step out the door.</p>
+		<p>Nobody wants to go to concerts.</p>
+		<p>Everyone complains about the noise.</p>
+		<p>No one has time to look each other in the eyes.</p>
+		<p>But we moved to Stockholm.</p>
+
+		<hr>
+
+		<p>I rarely make it outside the door.</p>
+		<p>Except to drop the kids at preschool and bike to the studio.</p>
+		<p>Sometimes my eyes go square from the screens.</p>
+		<p>Longing to look strangers in theirs, and soften.</p>
+		<p>I want to scream winter, spring, summer and autumn screams, lungs emptied.</p>
+		<p>Until the neighbors complain about the volume.</p>
+		<p>Now, after 5 years, it's time to break free, break out.</p>
+		<p>Outside the door.</p>
+		<button id="readmore" type="button" aria-controls="more" aria-expanded="false" hidden>read more
+			<span aria-hidden="true">⌄</span></button>
+
+		<!-- the rest of the manifesto (line included): hidden until "read more" is pressed -->
+		<div id="more">
+			<hr>
+
+			<p>I'm going on an adventure.</p>
+			<p>Change the world.</p>
+			<p>Start with myself.</p>
+			<p>So I'm writing a manifesto.</p>
+			<p>A signal. A blinking morse distress signal, like from a lighthouse.</p>
+			<p>To you. You who want to come along on my journey, my attempt.</p>
+			<p>Where are we going?</p>
+			<p>Somewhere we have no idea about and no one can guess.</p>
+			<p>I sure don't know.</p>
+			<p>We follow no trail.</p>
+			<p>We do whatever we feel like.</p>
+			<p>We're going to build a great dome of love, right in the middle of Stockholm.</p>
+			<p>We'll tear open our insides. Leave no corner tidy. We'll build bridges between hearts.</p>
+			<p>I need you, you who feel like I do.</p>
+			<p>Without you I'm a lonely madman.</p>
+			<p>With you we're a fight for democracy, freedom and human togetherness.</p>
+			<p>I am me, and my music.</p>
+			<p>You can take a step forward too, or just listen along.</p>
+			<p>I'm on my way out the door. Where are you headed?</p>
+			<p>Sign up for my change-the-world-with-music mailing list, and we'll make a plan.</p>
+
+			<!-- Kit (ConvertKit) form 6588718, same list as the Swedish page and piano-petter.kit.com/230c7773c9 -->
+			<form id="signup" action="https://app.kit.com/forms/6588718/subscriptions" method="post">
+				<input type="text" name="fields[first_name]" placeholder="Name" aria-label="Name"
+					autocomplete="given-name" required>
+				<input type="email" name="email_address" placeholder="Email" aria-label="Email" autocomplete="email"
+					required>
+				<button type="submit">Yes please, send me letters</button>
+			</form>
+			<p id="formmessage" hidden></p>
+			<br><br>
+			<p>Because we who live here need to start meeting.</p>
+			<p>Organize ourselves.</p>
+			<p>We need stronger bonds.</p>
+			<p>We have to understand each other more. Learn from each other.</p>
+			<p>Share more.</p>
+			<p>We need to scream out what we feel.</p>
+			<p>Until all the e-bike riders on the bridges stop and get a little confused.</p>
+		</div>
+	</main>
+
+	<script>
+		// Meta events: sent both from the browser (pixel) and from the server
+		// (pianopetter.com/musictracking.php), with a shared event_id so Meta
+		// counts each event once. Same setup as the Swedish page and konsert/larrys.html.
+		function getCookie(name) {
+			return document.cookie.split('; ').find(row => row.startsWith(name + '='))?.split('=')[1] || '';
+		}
+
+		function getFbc() {
+			const fbc = getCookie('_fbc');
+			if (fbc) return fbc;
+			const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+			return fbclid ? `fb.1.${Date.now()}.${fbclid}` : '';
+		}
+
+		// for testing in Meta Events Manager: open the page with ?test_event_code=TEST12345
+		const testEventCode = new URLSearchParams(window.location.search).get('test_event_code') || '';
+
+		function trackEvent(eventName, customData = {}) {
+			const eventId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+
+			// browser – Meta's own event names use 'track', any of our own 'trackCustom'
+			const standard = ['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'Purchase', 'CompleteRegistration'];
+			if (window.fbq) fbq(standard.includes(eventName) ? 'track' : 'trackCustom', eventName, customData, { eventID: eventId });
+
+			// server – keepalive lets the request finish even if the page is left
+			return fetch('https://pianopetter.com/musictracking.php', {
+				method: 'POST',
+				keepalive: true,
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					event_name: eventName,
+					event_id: eventId,
+					event_time: Math.floor(Date.now() / 1000),
+					custom_data: customData,
+					...(testEventCode ? { test_event_code: testEventCode } : {}),
+					user_data: {
+						client_user_agent: navigator.userAgent,
+						fbp: getCookie('_fbp'),
+						fbc: getFbc(),
+						page_url: window.location.href
+					}
+				})
+			}).catch(err => console.error(`${eventName} not sent:`, err));
+		}
+
+		// "read more": collapse here (not in the HTML) so the text still shows if JS is off
+		const more = document.getElementById('more');
+		const readMore = document.getElementById('readmore');
+		more.classList.add('collapsed');
+		more.inert = true; // no tabbing into the hidden form while collapsed
+		readMore.hidden = false;
+
+		readMore.addEventListener('click', () => {
+			// keep clipping while it slides open, then let it be its natural height
+			more.style.overflow = 'hidden';
+			more.style.maxHeight = more.scrollHeight + 'px';
+			more.classList.remove('collapsed');
+			more.inert = false;
+			readMore.classList.add('gone');
+			readMore.setAttribute('aria-expanded', 'true');
+			// ViewContent when "read more" is pressed
+			trackEvent('ViewContent', { content_name: 'Manifesto (EN)' });
+			setTimeout(() => {
+				more.style.maxHeight = 'none';
+				more.style.overflow = '';
+				readMore.hidden = true;
+			}, 900);
+		});
+
+		const form = document.getElementById('signup');
+		const message = document.getElementById('formmessage');
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const button = form.querySelector('button');
+			button.disabled = true;
+			// CompleteRegistration (standard event, not Lead) when the sign-up button is pressed,
+			// so a Sales campaign can optimise for it. Only fires once name + email are filled in.
+			trackEvent('CompleteRegistration', { content_name: 'Manifesto (EN)' });
+			try {
+				const res = await fetch(form.action, {
+					method: 'POST',
+					body: new FormData(form),
+					headers: { Accept: 'application/json' }
+				});
+				if (!res.ok) throw new Error(res.status);
+				form.hidden = true;
+				message.textContent = 'Thank you!! Check your email to confirm.';
+				message.hidden = false;
+			} catch (err) {
+				// If the background request fails, send the form the normal way to Kit.
+				form.submit();
+			}
+		});
+	</script>
+</body>
+
+</html>

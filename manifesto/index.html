@@ -10,6 +10,8 @@
 	<meta property="og:description" content="Dom bästa stunderna i livet är när jag tappar kontrollen.">
 	<meta property="og:image" content="/images/petterbig.jpg">
 	<link rel="icon" href="/favicon.png">
+	<link rel="alternate" hreflang="sv" href="/manifesto/">
+	<link rel="alternate" hreflang="en" href="/manifesto/en/">
 	<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,700;1,300&display=swap"
 		rel="stylesheet">
 	<!-- Global site tag (gtag.js) - Google Analytics -->
@@ -70,9 +72,9 @@
 		}
 
 		h1 {
-			font-size: 60px;
+			font-size: 70px;
 			font-weight: 700;
-			line-height: 1.1;
+			line-height: 1.4;
 			margin: 0 0 1.5em;
 		}
 
@@ -131,27 +133,34 @@
 			cursor: default;
 		}
 
-		/* "läs vidare": the rest is fully hidden until the button is pressed */
-		#more.collapsed {
+		/* "läs vidare" / "hur kan jag ta del?": the text after the button is fully hidden
+		   until the button is pressed */
+		.more.collapsed {
 			max-height: 0;
 			overflow: hidden;
 		}
 
-		#more {
+		.more {
 			/* flow-root keeps the inner margins the same during and after the animation,
 			   otherwise the text jumps when the animation ends */
 			display: flow-root;
 			transition: max-height 0.8s ease-out;
 		}
 
+		/* flow-root stops the line's top margin from overlapping the paragraph's bottom
+		   margin (1em), so take that 1em off here to match the other lines (2.5em) */
+		.more>hr:first-child {
+			margin-top: 1.5em;
+		}
+
 		/* stop the browser from scrolling the page by itself while the text opens */
-		#more,
-		#readmore {
+		.more,
+		.readmore {
 			overflow-anchor: none;
 		}
 
-		/* centred link with a down arrow, right after "Utanför dörren." */
-		#readmore {
+		/* centred link with a down arrow */
+		.readmore {
 			position: relative;
 			display: flex;
 			flex-direction: column;
@@ -171,7 +180,7 @@
 		}
 
 		/* while opening: the button fades out and folds away instead of vanishing at once */
-		#readmore.gone {
+		.readmore.gone {
 			opacity: 0;
 			max-height: 0;
 			padding-top: 0;
@@ -179,21 +188,30 @@
 			pointer-events: none;
 		}
 
-		#readmore span {
+		.readmore span {
 			font-size: 1.4em;
 			transition: transform 0.2s ease;
 		}
 
-		#readmore:hover {
+		.readmore:hover {
 			color: #3d260f;
+			/* keep the sign-up button's dark hover background off these */
+			background: none;
 		}
 
-		#readmore:hover span {
+		.readmore:hover span {
 			transform: translateY(4px);
 		}
 
-		#readmore[hidden] {
+		.readmore[hidden] {
 			display: none;
+		}
+
+		/* small reassurance under the sign-up button */
+		.formnote {
+			font-size: 16px;
+			color: #666;
+			text-align: center;
 		}
 
 		#formmessage {
@@ -222,7 +240,7 @@
 		<a href="/">petter&nbsp;rylén</a>
 	</nav>
 	<main>
-		<h1>manifest</h1>
+		<h1>varför jag måste spela konsert för att kunna andas</h1>
 
 		<p>Dom bästa stunderna i livet är när jag tappar kontrollen.</p>
 		<p>När jag tittar upp i natthimlen och inser hur stort det är. Att det svävar en gigantisk gul måne där uppe.
@@ -270,11 +288,11 @@
 		<p>Tills grannarna klagar på volymen.</p>
 		<p>Nu efter 5 år är det tid att slå mig fri, slå mig ut.</p>
 		<p>Utanför dörren.</p>
-		<button id="readmore" type="button" aria-controls="more" aria-expanded="false" hidden>läs vidare
+		<button class="readmore" type="button" aria-controls="more" aria-expanded="false" hidden>läs vidare
 			<span aria-hidden="true">⌄</span></button>
 
 		<!-- the rest of the manifesto (line included): hidden until "läs vidare" is pressed -->
-		<div id="more">
+		<div class="more" id="more">
 			<hr>
 
 			<p>Jag ska gå på äventyr.</p>
@@ -295,26 +313,44 @@
 			<p>Med dig är vi en kamp för demokrati, frihet och mänsklig samvaro.</p>
 			<p>Jag är jag, och min musik.</p>
 			<p>Du kan ta ett steg fram du också, eller bara lyssna med.</p>
-			<p>Jag är på väg ut ur dörren. Var är du på väg?</p>
-			<p>Skriv upp dig på min förändra-världen-med-musiken-maillista, så gör vi en plan.</p>
 
-			<!-- Kit (ConvertKit) form 6588718, same list as piano-petter.kit.com/230c7773c9 -->
-			<form id="signup" action="https://app.kit.com/forms/6588718/subscriptions" method="post">
-				<input type="text" name="fields[first_name]" placeholder="Namn" aria-label="Namn"
-					autocomplete="given-name" required>
-				<input type="email" name="email_address" placeholder="Email" aria-label="Email" autocomplete="email"
-					required>
-				<button type="submit">Ja tack, jag vill ha brev</button>
-			</form>
-			<p id="formmessage" hidden></p>
-			<br><br>
-			<p>För att vi invånare behöver börja mötas.</p>
+			<hr>
+
+			<p>Vi invånare behöver mötas.</p>
 			<p>Organisera oss.</p>
-			<p>Vi behöver starkare band.</p>
-			<p>Vi måste förstå varandra mer. Lära oss av varandra.</p>
-			<p>Dela mer.</p>
+			<p>När världen skakar behöver vi starkare band.</p>
+			<p>Lära av varandra.</p>
+			<p>Stötta varandra.</p>
+
+			<p>Tiden för att vara modig är nu.</p>
+			<p>Göra allt för att öppna upp, dela och berätta.</p>
 			<p>Vi behöver skrika ut vad vi känner.</p>
 			<p>Tills alla elcyklisterna på broarna stannar upp och blir lite förvirrade.</p>
+			<button class="readmore" type="button" aria-controls="join" aria-expanded="false" hidden>hur kan jag ta
+				del?
+				<span aria-hidden="true">⌄</span></button>
+
+			<!-- the sign-up: hidden until "hur kan jag ta del?" is pressed -->
+			<div class="more" id="join">
+				<hr>
+
+				<p>Skriv upp dig på min förändra-världen-med-musiken-maillista, så gör vi en plan.</p>
+				<p>Jag skriver berättelser om min musik, och äventyret. </p>
+
+				<p>När något är på gång, exempelvis en liten hemlig konsert, blir du inbjuden.</p>
+
+				<!-- Kit (ConvertKit) form 6588718, same list as piano-petter.kit.com/230c7773c9 -->
+				<form id="signup" action="https://app.kit.com/forms/6588718/subscriptions" method="post">
+					<input type="email" name="email_address" placeholder="Email" aria-label="Email" autocomplete="email"
+						required>
+					<button type="submit">Ja tack, jag vill med.</button>
+					<small class="formnote">Jag tar din tid och uppmärksamhet på stort allvar. Avsluta när du
+						vill.</small>
+				</form>
+				<p id="formmessage" hidden></p>
+				<br><br>
+				<p>Jag är på väg ut ur dörren. Var är du på väg?</p>
+			</div>
 		</div>
 
 
@@ -368,28 +404,32 @@
 			}).catch(err => console.error(`${eventName} not sent:`, err));
 		}
 
-		// "läs vidare": collapse here (not in the HTML) so the text still shows if JS is off
-		const more = document.getElementById('more');
-		const readMore = document.getElementById('readmore');
-		more.classList.add('collapsed');
-		more.inert = true; // no tabbing into the hidden form while collapsed
-		readMore.hidden = false;
+		// "läs vidare" and "hur kan jag ta del?": each button opens the section named in its
+		// aria-controls. Collapsed here (not in the HTML) so the text still shows if JS is off.
+		document.querySelectorAll('.readmore').forEach(button => {
+			const section = document.getElementById(button.getAttribute('aria-controls'));
+			section.classList.add('collapsed');
+			section.inert = true; // no tabbing into the hidden form while collapsed
+			button.hidden = false;
 
-		readMore.addEventListener('click', () => {
-			// keep clipping while it slides open, then let it be its natural height
-			more.style.overflow = 'hidden';
-			more.style.maxHeight = more.scrollHeight + 'px';
-			more.classList.remove('collapsed');
-			more.inert = false;
-			readMore.classList.add('gone');
-			readMore.setAttribute('aria-expanded', 'true');
-			// ViewContent when "läs vidare" is pressed
-			trackEvent('ViewContent', { content_name: 'Manifest' });
-			setTimeout(() => {
-				more.style.maxHeight = 'none';
-				more.style.overflow = '';
-				readMore.hidden = true;
-			}, 900);
+			button.addEventListener('click', () => {
+				// keep clipping while it slides open, then let it be its natural height
+				section.style.overflow = 'hidden';
+				section.style.maxHeight = section.scrollHeight + 'px';
+				section.classList.remove('collapsed');
+				section.inert = false;
+				button.classList.add('gone');
+				button.setAttribute('aria-expanded', 'true');
+				// ViewContent when "läs vidare" is pressed,
+				// InitiateCheckout when "hur kan jag ta del?" is pressed (the step before signing up)
+				if (section.id === 'more') trackEvent('ViewContent', { content_name: 'Manifest' });
+				if (section.id === 'join') trackEvent('InitiateCheckout', { content_name: 'Manifest' });
+				setTimeout(() => {
+					section.style.maxHeight = 'none';
+					section.style.overflow = '';
+					button.hidden = true;
+				}, 900);
+			});
 		});
 
 
@@ -401,7 +441,7 @@
 			const button = form.querySelector('button');
 			button.disabled = true;
 			// CompleteRegistration (standard event, not Lead) when the sign-up button is pressed,
-			// so a Sales campaign can optimise for it. Only fires once name + email are filled in.
+			// so a Sales campaign can optimise for it. Only fires once a valid email is filled in.
 			trackEvent('CompleteRegistration', { content_name: 'Manifest' });
 			try {
 				const res = await fetch(form.action, {
