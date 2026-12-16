@@ -72,9 +72,9 @@
 		}
 
 		h1 {
-			font-size: 60px;
+			font-size: 70px;
 			font-weight: 700;
-			line-height: 1.1;
+			line-height: 1.4;
 			margin: 0 0 1.5em;
 		}
 
@@ -133,27 +133,34 @@
 			cursor: default;
 		}
 
-		/* "read more": the rest is fully hidden until the button is pressed */
-		#more.collapsed {
+		/* "read more" / "how can I take part?": the text after the button is fully hidden
+		   until the button is pressed */
+		.more.collapsed {
 			max-height: 0;
 			overflow: hidden;
 		}
 
-		#more {
+		.more {
 			/* flow-root keeps the inner margins the same during and after the animation,
 			   otherwise the text jumps when the animation ends */
 			display: flow-root;
 			transition: max-height 0.8s ease-out;
 		}
 
+		/* flow-root stops the line's top margin from overlapping the paragraph's bottom
+		   margin (1em), so take that 1em off here to match the other lines (2.5em) */
+		.more>hr:first-child {
+			margin-top: 1.5em;
+		}
+
 		/* stop the browser from scrolling the page by itself while the text opens */
-		#more,
-		#readmore {
+		.more,
+		.readmore {
 			overflow-anchor: none;
 		}
 
-		/* centred link with a down arrow, right after "Outside the door." */
-		#readmore {
+		/* centred link with a down arrow */
+		.readmore {
 			position: relative;
 			display: flex;
 			flex-direction: column;
@@ -173,7 +180,7 @@
 		}
 
 		/* while opening: the button fades out and folds away instead of vanishing at once */
-		#readmore.gone {
+		.readmore.gone {
 			opacity: 0;
 			max-height: 0;
 			padding-top: 0;
@@ -181,21 +188,30 @@
 			pointer-events: none;
 		}
 
-		#readmore span {
+		.readmore span {
 			font-size: 1.4em;
 			transition: transform 0.2s ease;
 		}
 
-		#readmore:hover {
+		.readmore:hover {
 			color: #3d260f;
+			/* keep the sign-up button's dark hover background off these */
+			background: none;
 		}
 
-		#readmore:hover span {
+		.readmore:hover span {
 			transform: translateY(4px);
 		}
 
-		#readmore[hidden] {
+		.readmore[hidden] {
 			display: none;
+		}
+
+		/* small reassurance under the sign-up button */
+		.formnote {
+			font-size: 16px;
+			color: #666;
+			text-align: center;
 		}
 
 		#formmessage {
@@ -224,98 +240,114 @@
 		<a href="/">petter&nbsp;rylén</a>
 	</nav>
 	<main>
-		<h1>manifesto</h1>
+		<h1>why I need to play concerts to be able to breathe</h1>
 
-		<p>The best moments in life are when I lose control.</p>
-		<p>When I look up at the night sky and realize how big it is. That a gigantic yellow moon is floating up there.
-			One you can actually travel to.</p>
-		<p>Fingers flying around on their own, Björn on bass suddenly changes key and the whole room lifts and
+		<p>My favorite moments in life are when I lose control.</p>
+		<p>When I look up at the night sky and realize how big it is. There's a gigantic yellow moon is floating up
+			there. That we can travel to.</p>
+		<p>Fingers on my hands flying back and forth, Björn on bass suddenly changing the key and the room lifts and
 			swirls.</p>
-		<p>My two children being born out of their mother's body. And lying there naked and helpless.</p>
-		<p>It's when I don't understand that I feel the most.</p>
-		<p>I've never taken drugs or drunk alcohol.</p>
-		<p>Unfortunately.</p>
+		<p>My two children being born out of their mother's body, lying there naked and helpless.</p>
+		<p>In the incomprehensible, I feel the most.</p>
+		<p>I've never taken any drugs or tasted alcohol.</p>
+		<p>Sadly?</p>
 		<p>Is that why I have to play music?</p>
 
 		<hr>
 
 		<p>I used to dream of changing the world.</p>
 		<p>Making a difference. Being recognized, respected.</p>
-		<p>I would make peace between Israel and Palestine.</p>
-		<p>Abolish our border controls.</p>
-		<p>Knock down all the apartment walls.</p>
+		<p>I was going to make peace between Israel and Palestine.</p>
+		<p>Have us abolish our border controls.</p>
+		<p>Knock down all apartment walls.</p>
 		<p>Talk to strangers on the subway.</p>
 		<p>Teleport the entire population of Sweden to Nigeria for a week.</p>
-		<p>24/7 live bands at every newsstand.</p>
-		<p>Ban cars without bold colors.</p>
-		<p>But I turned inward instead. To my music.</p>
+		<p>24/7 live bands at every Seven Eleven.</p>
+		<p>Ban cars without neon colors.</p>
+		<p>But instead I turned inward. To my music.</p>
 
 		<hr>
 
-		<p>Most of the time I don't dare to step out the door.</p>
+		<p>Frankly, much of the time I struggle to step out the door.</p>
 		<p>When my girlfriend said she wanted to move to Stockholm I said no.</p>
 		<p>It's the last place on earth.</p>
-		<p>Where nobody wants to step out the door.</p>
-		<p>Nobody wants to go to concerts.</p>
+		<p>In Stockholm nobody wants to go outside.</p>
+		<p>Nobody goes to concerts.</p>
 		<p>Everyone complains about the noise.</p>
 		<p>No one has time to look each other in the eyes.</p>
-		<p>But we moved to Stockholm.</p>
+		<p>But to Stockholm we moved.</p>
 
 		<hr>
 
 		<p>I rarely make it outside the door.</p>
-		<p>Except to drop the kids at preschool and bike to the studio.</p>
-		<p>Sometimes my eyes go square from the screens.</p>
-		<p>Longing to look strangers in theirs, and soften.</p>
-		<p>I want to scream winter, spring, summer and autumn screams, lungs emptied.</p>
-		<p>Until the neighbors complain about the volume.</p>
-		<p>Now, after 5 years, it's time to break free, break out.</p>
+		<p>Except when dropping the kids at preschool and bicycling to the studio.</p>
+		<p>Sometimes my eyes go square (from all the screens).</p>
+		<p>I'm longing to look strangers in theirs, and soften.</p>
+		<p>I want to scream <a style="text-decoration: underline;" href="https://www.youtube.com/watch?v=LATsOnh14Dg"
+				target="_blank" rel="noopener">spring-screams</a>, all year round,
+			lungs emptied.</p>
+		<p>Until the neighbors complain.</p>
+		<p>After 5 years in Stockholm, time has come to break free, break out.</p>
 		<p>Outside the door.</p>
-		<button id="readmore" type="button" aria-controls="more" aria-expanded="false" hidden>read more
+		<button class="readmore" type="button" aria-controls="more" aria-expanded="false" hidden>read more
 			<span aria-hidden="true">⌄</span></button>
 
 		<!-- the rest of the manifesto (line included): hidden until "read more" is pressed -->
-		<div id="more">
+		<div class="more" id="more">
 			<hr>
 
 			<p>I'm going on an adventure.</p>
-			<p>Change the world.</p>
+			<p>Changing the world.</p>
 			<p>Start with myself.</p>
 			<p>So I'm writing a manifesto.</p>
-			<p>A signal. A blinking morse distress signal, like from a lighthouse.</p>
-			<p>To you. You who want to come along on my journey, my attempt.</p>
+			<p>To send a signal. A blinking morse distress signal, like from a lighthouse.</p>
+			<p>To you, who want to come along on my journey. My attempt.</p>
 			<p>Where are we going?</p>
-			<p>Somewhere we have no idea about and no one can guess.</p>
-			<p>I sure don't know.</p>
-			<p>We follow no trail.</p>
-			<p>We do whatever we feel like.</p>
-			<p>We're going to build a great dome of love, right in the middle of Stockholm.</p>
-			<p>We'll tear open our insides. Leave no corner tidy. We'll build bridges between hearts.</p>
-			<p>I need you, you who feel like I do.</p>
+			<p>To a place we have no idea about. A place nobody can guess.</p>
+			<p>We don't follow a trail.</p>
+			<p>We let our excitment guide us.</p>
+			<p>We're building a great dome of love, in the middle of wherever we end up.</p>
+			<p>We'll tear-open our insides. Leave no corner tidy. Build bridges between.</p>
+			<p>I need you. You who feel like I.</p>
 			<p>Without you I'm a lonely madman.</p>
-			<p>With you we're a fight for democracy, freedom and human togetherness.</p>
+			<p>With you, we're a fight for democracy, freedom and human togetherness.</p>
 			<p>I am me, and my music.</p>
 			<p>You can take a step forward too, or just listen along.</p>
-			<p>I'm on my way out the door. Where are you headed?</p>
-			<p>Sign up for my change-the-world-with-music mailing list, and we'll make a plan.</p>
 
-			<!-- Kit (ConvertKit) form 6588718, same list as the Swedish page and piano-petter.kit.com/230c7773c9 -->
-			<form id="signup" action="https://app.kit.com/forms/6588718/subscriptions" method="post">
-				<input type="text" name="fields[first_name]" placeholder="Name" aria-label="Name"
-					autocomplete="given-name" required>
-				<input type="email" name="email_address" placeholder="Email" aria-label="Email" autocomplete="email"
-					required>
-				<button type="submit">Yes please, send me letters</button>
-			</form>
-			<p id="formmessage" hidden></p>
-			<br><br>
-			<p>Because we who live here need to start meeting.</p>
-			<p>Organize ourselves.</p>
-			<p>We need stronger bonds.</p>
-			<p>We have to understand each other more. Learn from each other.</p>
-			<p>Share more.</p>
-			<p>We need to scream out what we feel.</p>
-			<p>Until all the e-bike riders on the bridges stop and get a little confused.</p>
+			<hr>
+
+			<p>Us citizens need to get together.</p>
+			<p>Organize.</p>
+			<p>When the world is shaking, we need closer bonds.</p>
+			<p>To understand each other, learn from each other.</p>
+			<p>The time to be brave is now.</p>
+			<p>To do everything we can to open up, to share and tell.</p>
+			<p>Scream out what we feel.</p>
+			<p>Until all the lines of e-bike riders on the Stockholm bridges stop, get a little confused and look up the
+				sky.</p>
+			<button class="readmore" type="button" aria-controls="join" aria-expanded="false" hidden>how can I take
+				part?
+				<span aria-hidden="true">⌄</span></button>
+
+			<!-- the sign-up: hidden until "how can I take part?" is pressed -->
+			<div class="more" id="join">
+				<hr>
+
+				<p>Sign up for my change-the-world-with-music mailing list, and we'll make a plan.</p>
+				<p>I write stories about my music, the adventure.</p>
+				<p>When something's happening, like a small secret concert, you'll be invited.</p>
+
+				<!-- Kit (ConvertKit) form 6588718, same list as the Swedish page and piano-petter.kit.com/230c7773c9 -->
+				<form id="signup" action="https://app.kit.com/forms/6588718/subscriptions" method="post">
+					<input type="email" name="email_address" placeholder="Email" aria-label="Email" autocomplete="email"
+						required>
+					<button type="submit">Yes please, I want in.</button>
+					<small class="formnote">I take your time and attention seriously. Unsubscribe whenever you
+						want.</small>
+				</form>
+				<p id="formmessage" hidden></p>
+				<br><br>
+			</div>
 		</div>
 	</main>
 
@@ -365,28 +397,32 @@
 			}).catch(err => console.error(`${eventName} not sent:`, err));
 		}
 
-		// "read more": collapse here (not in the HTML) so the text still shows if JS is off
-		const more = document.getElementById('more');
-		const readMore = document.getElementById('readmore');
-		more.classList.add('collapsed');
-		more.inert = true; // no tabbing into the hidden form while collapsed
-		readMore.hidden = false;
+		// "read more" and "how can I take part?": each button opens the section named in its
+		// aria-controls. Collapsed here (not in the HTML) so the text still shows if JS is off.
+		document.querySelectorAll('.readmore').forEach(button => {
+			const section = document.getElementById(button.getAttribute('aria-controls'));
+			section.classList.add('collapsed');
+			section.inert = true; // no tabbing into the hidden form while collapsed
+			button.hidden = false;
 
-		readMore.addEventListener('click', () => {
-			// keep clipping while it slides open, then let it be its natural height
-			more.style.overflow = 'hidden';
-			more.style.maxHeight = more.scrollHeight + 'px';
-			more.classList.remove('collapsed');
-			more.inert = false;
-			readMore.classList.add('gone');
-			readMore.setAttribute('aria-expanded', 'true');
-			// ViewContent when "read more" is pressed
-			trackEvent('ViewContent', { content_name: 'Manifesto (EN)' });
-			setTimeout(() => {
-				more.style.maxHeight = 'none';
-				more.style.overflow = '';
-				readMore.hidden = true;
-			}, 900);
+			button.addEventListener('click', () => {
+				// keep clipping while it slides open, then let it be its natural height
+				section.style.overflow = 'hidden';
+				section.style.maxHeight = section.scrollHeight + 'px';
+				section.classList.remove('collapsed');
+				section.inert = false;
+				button.classList.add('gone');
+				button.setAttribute('aria-expanded', 'true');
+				// ViewContent when "read more" is pressed,
+				// InitiateCheckout when "how can I take part?" is pressed (the step before signing up)
+				if (section.id === 'more') trackEvent('ViewContent', { content_name: 'Manifesto (EN)' });
+				if (section.id === 'join') trackEvent('InitiateCheckout', { content_name: 'Manifesto (EN)' });
+				setTimeout(() => {
+					section.style.maxHeight = 'none';
+					section.style.overflow = '';
+					button.hidden = true;
+				}, 900);
+			});
 		});
 
 		const form = document.getElementById('signup');
@@ -397,7 +433,7 @@
 			const button = form.querySelector('button');
 			button.disabled = true;
 			// CompleteRegistration (standard event, not Lead) when the sign-up button is pressed,
-			// so a Sales campaign can optimise for it. Only fires once name + email are filled in.
+			// so a Sales campaign can optimise for it. Only fires once a valid email is filled in.
 			trackEvent('CompleteRegistration', { content_name: 'Manifesto (EN)' });
 			try {
 				const res = await fetch(form.action, {
