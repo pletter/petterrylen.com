@@ -450,7 +450,7 @@
 				});
 				if (!res.ok) throw new Error(res.status);
 				form.hidden = true;
-				message.textContent = 'Tack!! Kolla din mail för att bekräfta.';
+				message.textContent = 'Tack! Du är med på listan!';
 				message.hidden = false;
 			} catch (err) {
 				// If the background request fails, send the form the normal way to Kit.

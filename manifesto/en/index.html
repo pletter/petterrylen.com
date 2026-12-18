@@ -443,7 +443,7 @@
 				});
 				if (!res.ok) throw new Error(res.status);
 				form.hidden = true;
-				message.textContent = 'Thank you!! Check your email to confirm.';
+				message.textContent = 'Thanks, you\'re on the list!';
 				message.hidden = false;
 			} catch (err) {
 				// If the background request fails, send the form the normal way to Kit.
